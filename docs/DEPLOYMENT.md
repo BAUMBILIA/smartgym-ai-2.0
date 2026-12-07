@@ -22,14 +22,17 @@ Cette valeur est nécessaire pour que les fichiers JavaScript, CSS et les ressou
 
 ## Activer GitHub Pages
 
-1. Ouvrez le dépôt sur GitHub.
-2. Allez dans **Settings**.
-3. Ouvrez **Pages**.
-4. Dans **Build and deployment**, choisissez **GitHub Actions** comme source.
-5. Ouvrez l’onglet **Actions**.
-6. Lancez ou vérifiez le workflow **Deploy SmartGym to GitHub Pages**.
+Cette version utilise une branche de publication `gh-pages`. Elle ne dépend pas de GitHub Actions et fonctionne donc aussi lorsque l’authentification GitHub ne permet pas encore de pousser des fichiers dans `.github/workflows/`.
 
-Le workflow installe les dépendances, exécute `npm run build`, puis publie `dist/`.
+Dans le dépôt GitHub :
+
+1. Allez dans **Settings**.
+2. Ouvrez **Pages**.
+3. Dans **Build and deployment > Source**, choisissez **Deploy from a branch**.
+4. Choisissez la branche `gh-pages` et le dossier `/ (root)`.
+5. Cliquez sur **Save**.
+
+Le site sera disponible à l’adresse `https://baumbilia.github.io/smartgym-ai-2.0/` après la publication.
 
 ## Publier une modification
 
@@ -41,7 +44,16 @@ git commit -m "Mettre à jour SmartGym AI"
 git push origin main
 ```
 
-Chaque push sur `main` déclenche le déploiement automatique.
+Après chaque modification, reconstruisez puis mettez à jour la branche de publication :
+
+```bash
+npm ci
+npm run build
+touch dist/.nojekyll
+git subtree push --prefix dist origin gh-pages
+```
+
+La commande `git subtree` pousse uniquement le contenu de `dist/` vers `gh-pages`.
 
 ## Tester le build localement
 
