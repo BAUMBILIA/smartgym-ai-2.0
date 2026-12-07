@@ -9,6 +9,7 @@ L’application utilise React, TypeScript, Vite et MediaPipe.
 - Analyse des mouvements avec la caméra.
 - Détection de la posture dans le navigateur.
 - Comptage des répétitions.
+- Affichage caméra agrandissable en plein écran sur téléphone et ordinateur.
 - Bibliothèque d’exercices.
 - Guide technique.
 - Tableau de statistiques.

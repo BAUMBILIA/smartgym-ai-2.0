@@ -3,6 +3,8 @@ import {
   Camera,
   CheckCircle2,
   Film,
+  Maximize2,
+  Minimize2,
   Pause,
   Play,
   RotateCcw,
@@ -73,6 +75,7 @@ export function LiveCoachView({
 
   const [source, setSource] = useState<InputSource>('demo');
   const [facingMode, setFacingMode] = useState<'user' | 'environment'>('user');
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const [isRunning, setIsRunning] = useState(false);
   const [simulateFault, setSimulateFault] = useState(false);
   const [targetDurationSec, setTargetDurationSec] = useState<number>(
@@ -104,6 +107,7 @@ export function LiveCoachView({
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const viewportRef = useRef<HTMLDivElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -245,6 +249,32 @@ export function LiveCoachView({
     setFacingMode(nextFacing);
     if (source === 'camera') {
       await startCameraStream(nextFacing);
+    }
+  };
+
+  useEffect(() => {
+    const handleFullscreenChange = () => {
+      setIsFullscreen(document.fullscreenElement === viewportRef.current);
+    };
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+    return () => document.removeEventListener('fullscreenchange', handleFullscreenChange);
+  }, []);
+
+  const handleToggleFullscreen = async () => {
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+
+    try {
+      if (document.fullscreenElement === viewport) {
+        await document.exitFullscreen();
+      } else if (viewport.requestFullscreen) {
+        await viewport.requestFullscreen();
+      } else {
+        setIsFullscreen((value) => !value);
+      }
+    } catch {
+      // iOS Safari may not expose requestFullscreen for arbitrary elements.
+      setIsFullscreen((value) => !value);
     }
   };
 
@@ -710,7 +740,14 @@ export function LiveCoachView({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left/Main Viewport */}
         <div className="lg:col-span-7 space-y-4">
-          <div className="relative w-full aspect-[4/3] sm:aspect-[16/10] bg-slate-950 rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
+          <div
+            ref={viewportRef}
+            className={`relative w-full bg-slate-950 overflow-hidden border border-slate-200 shadow-sm ${
+              isFullscreen
+                ? 'fixed inset-0 z-50 h-[100dvh] w-screen rounded-none border-0'
+                : 'aspect-[4/3] rounded-2xl sm:aspect-[16/10]'
+            }`}
+          >
             {/* Hidden or active video element */}
             <video
               ref={videoRef}
@@ -766,6 +803,16 @@ export function LiveCoachView({
                     className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl bg-slate-900/75 text-white hover:bg-slate-800 border border-white/15 transition-colors"
                   >
                     <SwitchCamera className="w-5 h-5" />
+                  </button>
+                )}
+                {source === 'camera' && (
+                  <button
+                    type="button"
+                    onClick={handleToggleFullscreen}
+                    aria-label={isFullscreen ? 'Quitter le plein écran' : 'Agrandir la caméra en plein écran'}
+                    className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl bg-slate-900/75 text-white hover:bg-slate-800 border border-white/15 transition-colors"
+                  >
+                    {isFullscreen ? <Minimize2 className="w-5 h-5" /> : <Maximize2 className="w-5 h-5" />}
                   </button>
                 )}
                 <button
