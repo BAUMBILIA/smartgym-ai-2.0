@@ -48,12 +48,10 @@ Après chaque modification, reconstruisez puis mettez à jour la branche de publ
 
 ```bash
 npm ci
-npm run build
-touch dist/.nojekyll
-git subtree push --prefix dist origin gh-pages
+npm run deploy:pages
 ```
 
-La commande `git subtree` pousse uniquement le contenu de `dist/` vers `gh-pages`.
+La commande `deploy:pages` construit l’application puis publie uniquement le contenu de `dist/` sur `gh-pages` avec `npx gh-pages`. Elle utilise votre authentification GitHub existante et ne demande aucune clé API.
 
 ## Tester le build localement
 
