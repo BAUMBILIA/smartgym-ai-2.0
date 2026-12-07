@@ -5,6 +5,7 @@ export type ModelStatus = 'idle' | 'loading' | 'ready' | 'error';
 
 const POSE_MODEL_URL =
   'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task';
+const MEDIAPIPE_WASM_PATH = `${import.meta.env.BASE_URL}mediapipe-wasm`;
 
 export function usePoseLandmarker() {
   const landmarkerRef = useRef<PoseLandmarker | null>(null);
@@ -21,7 +22,7 @@ export function usePoseLandmarker() {
     setErrorMessage(null);
 
     try {
-      const vision = await FilesetResolver.forVisionTasks('/mediapipe-wasm');
+      const vision = await FilesetResolver.forVisionTasks(MEDIAPIPE_WASM_PATH);
       const instance = await PoseLandmarker.createFromOptions(vision, {
         baseOptions: {
           modelAssetPath: POSE_MODEL_URL,
@@ -39,7 +40,7 @@ export function usePoseLandmarker() {
     } catch {
       // Retry on CPU delegate if GPU delegate fails on older mobile browsers
       try {
-        const vision = await FilesetResolver.forVisionTasks('/mediapipe-wasm');
+        const vision = await FilesetResolver.forVisionTasks(MEDIAPIPE_WASM_PATH);
         const instance = await PoseLandmarker.createFromOptions(vision, {
           baseOptions: {
             modelAssetPath: POSE_MODEL_URL,
