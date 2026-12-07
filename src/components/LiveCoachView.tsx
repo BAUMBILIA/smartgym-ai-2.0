@@ -111,6 +111,7 @@ export function LiveCoachView({
   const faultsMapRef = useRef<Map<string, FaultSummary>>(new Map());
   const timelineRef = useRef<SessionTimelineSample[]>([]);
   const lastSpokenRef = useRef<number>(0);
+  const speechUnlockedRef = useRef(false);
   const lastSampleSecRef = useRef<number>(-1);
   const lastVideoTimeRef = useRef<number>(-1);
   const evalRef = useRef<PostureEvaluation>(evaluation);
@@ -118,6 +119,27 @@ export function LiveCoachView({
 
   const { landmarkerRef, status: modelStatus, errorMessage: modelError, initModel } =
     usePoseLandmarker();
+
+  const unlockSpeech = useCallback((force = false) => {
+    if (
+      (!audioEnabled && !force) ||
+      speechUnlockedRef.current ||
+      typeof window === 'undefined' ||
+      !('speechSynthesis' in window)
+    ) {
+      return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance('Coach vocal activé');
+      utter.lang = 'fr-FR';
+      utter.rate = 1.05;
+      window.speechSynthesis.speak(utter);
+      speechUnlockedRef.current = true;
+    } catch {
+      // Speech synthesis optional
+    }
+  }, [audioEnabled]);
 
   const speakCue = useCallback(
     (text: string, urgent = false) => {
@@ -527,6 +549,7 @@ export function LiveCoachView({
 
   const handleTogglePlay = async () => {
     if (!isRunning) {
+      unlockSpeech();
       if (source === 'video' && videoRef.current) {
         await videoRef.current.play().catch(() => undefined);
       }
@@ -537,6 +560,13 @@ export function LiveCoachView({
       }
       setIsRunning(false);
     }
+  };
+
+  const handleAudioButtonClick = () => {
+    if (!audioEnabled) {
+      unlockSpeech(true);
+    }
+    onToggleAudio();
   };
 
   const handleReset = () => {
@@ -740,7 +770,7 @@ export function LiveCoachView({
                 )}
                 <button
                   type="button"
-                  onClick={onToggleAudio}
+                  onClick={handleAudioButtonClick}
                   aria-label={audioEnabled ? 'Couper le coach vocal' : 'Activer le coach vocal'}
                   className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl bg-slate-900/75 text-white hover:bg-slate-800 border border-white/15 transition-colors"
                 >

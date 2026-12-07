@@ -14,6 +14,28 @@ L’application utilise React, TypeScript, Vite et MediaPipe.
 - Tableau de statistiques.
 - Coach sportif en direct.
 
+## Comment l’application a été créée
+
+SmartGym AI est une application frontend qui s’exécute directement dans le navigateur. Elle a été construite avec **React**, **TypeScript**, **Vite** et **Tailwind CSS**. Le code de l’interface se trouve dans `src/components/`, les exercices et leurs paramètres dans `src/data/`, et la logique de suivi de posture dans `src/engine/`.
+
+### Modèle de vision et analyse de posture
+
+La détection est réalisée localement avec **MediaPipe Tasks Vision**, et plus précisément le modèle **Pose Landmarker Lite**. Le modèle `.task` est chargé depuis le stockage public MediaPipe de Google, tandis que le moteur WebAssembly MediaPipe est servi dans `public/mediapipe-wasm/`. La caméra ou la vidéo est analysée dans le navigateur : les images ne sont pas envoyées à un serveur par cette application.
+
+Les points du squelette détectés par MediaPipe sont ensuite utilisés par le code de SmartGym AI pour calculer des angles, évaluer la posture, compter les répétitions et afficher des conseils. Il ne s’agit pas d’un diagnostic médical.
+
+### Voix du coach
+
+Les consignes vocales utilisent l’API native **Web Speech / SpeechSynthesis** du navigateur, avec une langue française `fr-FR`. Sur téléphone, le navigateur peut exiger une action de l’utilisateur avant d’autoriser la voix : appuyez sur **Démarrer l’analyse** ou sur le bouton audio. Vérifiez également que le téléphone n’est pas en mode silencieux et que le volume multimédia est suffisamment élevé. La disponibilité de la voix française dépend du navigateur et du système du téléphone.
+
+### API et modèles d’IA générative
+
+La version actuelle n’a pas besoin de clé API pour l’analyse de posture et n’envoie pas les séances vers un backend. La dépendance Gemini présente dans `package.json` est conservée pour une éventuelle fonctionnalité future, mais elle n’est pas utilisée par le pipeline actuel de détection. Aucune clé Gemini ou autre secret ne doit être publié dans ce dépôt frontend.
+
+### Publication
+
+Vite compile l’application dans `dist/`. GitHub Pages publie uniquement le contenu compilé de la branche `gh-pages`. La configuration `base: '/smartgym-ai-2.0/'` permet aux fichiers JavaScript, CSS et MediaPipe de fonctionner sous l’URL du dépôt.
+
 ## Installation rapide
 
 ### macOS ou Linux
@@ -68,4 +90,4 @@ La clé `GEMINI_API_KEY`, si elle est utilisée par une future fonctionnalité, 
 
 ## Licence
 
-Projet privé appartenant à BAUMBILIA.
+Projet publié par BAUMBILIA. Aucune licence open source n’est déclarée pour le moment.
