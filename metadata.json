@@ -1,0 +1,6 @@
+{
+  "name": "FormeLab — Coach Posture & Vision",
+  "description": "Application web mobile de coaching sportif par vision par ordinateur : correction de posture en temps réel, comptage de répétitions et statistiques techniques.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
