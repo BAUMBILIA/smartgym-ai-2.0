@@ -6,6 +6,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    base: '/smartgym-ai-2.0/',
     plugins: [
       react(),
       tailwindcss(),
