@@ -2,6 +2,7 @@ import { Activity, BarChart3, BookOpen, Compass, Volume2, VolumeX } from 'lucide
 import { useEffect, useState } from 'react';
 import { ExerciseLibraryView } from './components/ExerciseLibraryView';
 import { LiveCoachView } from './components/LiveCoachView';
+import { SplashScreen } from './components/SplashScreen';
 import { StatsDashboardView } from './components/StatsDashboardView';
 import { TechniqueGuideView } from './components/TechniqueGuideView';
 import { EXERCISES, INITIAL_BASELINE_SESSIONS } from './data/exercises';
@@ -16,6 +17,7 @@ export default function App() {
   const [selectedExerciseId, setSelectedExerciseId] =
     useState<ExerciseId>('pushups');
   const [audioEnabled, setAudioEnabled] = useState<boolean>(true);
+  const [showSplash, setShowSplash] = useState(true);
   const [sessions, setSessions] = useState<WorkoutSessionRecord[]>(() => {
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
@@ -66,6 +68,10 @@ export default function App() {
     { id: 'guide', label: 'Guide technique', mobileLabel: 'Guide', icon: BookOpen },
   ];
 
+  if (showSplash) {
+    return <SplashScreen onComplete={() => setShowSplash(false)} />;
+  }
+
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
       {/* Desktop 3-Zone Top Bar */}
@@ -76,7 +82,7 @@ export default function App() {
             onClick={() => setActiveTab('coach')}
             className="font-display text-xl font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded"
           >
-            FormeLab
+            James
           </button>
 
           <nav className="flex items-center gap-6 text-sm font-medium text-slate-600">
@@ -119,7 +125,7 @@ export default function App() {
             onClick={() => setActiveTab('coach')}
             className="font-display text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0"
           >
-            FormeLab
+            James
           </button>
           <span className="text-sm font-semibold text-slate-700 truncate">
             {navItems.find((n) => n.id === activeTab)?.label}

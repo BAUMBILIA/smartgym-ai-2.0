@@ -1,6 +1,6 @@
-# SmartGym AI
+# James — SmartGym AI
 
-SmartGym AI est une application web de suivi fitness avec analyse de posture et détection des mouvements dans le navigateur.
+James est une application web de suivi fitness avec analyse de posture et détection des mouvements dans le navigateur. Le dépôt et le logo conservent la référence SmartGym AI.
 
 L’application utilise React, TypeScript, Vite et MediaPipe.
 
@@ -14,6 +14,7 @@ L’application utilise React, TypeScript, Vite et MediaPipe.
 - Guide technique.
 - Tableau de statistiques.
 - Coach sportif en direct.
+- Animation vidéo d’ouverture de 5 secondes avec accès automatique à l’application.
 
 ## Comment l’application a été créée
 
