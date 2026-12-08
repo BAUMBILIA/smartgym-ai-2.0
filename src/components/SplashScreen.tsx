@@ -21,7 +21,7 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
   return (
     <main className="fixed inset-0 z-[100] flex min-h-screen items-center justify-center overflow-hidden bg-black">
       <video
-        className="absolute inset-0 h-full w-full object-cover"
+        className="absolute inset-0 h-full w-full object-contain sm:object-cover"
         src={`${import.meta.env.BASE_URL}splash.mp4`}
         autoPlay
         muted
