@@ -1,6 +1,6 @@
-# James — SmartGym AI
+# SmartGym AI
 
-James est une application web de suivi fitness avec analyse de posture et détection des mouvements dans le navigateur. Le dépôt et le logo conservent la référence SmartGym AI.
+SmartGym AI est une application web de suivi fitness avec analyse de posture et détection des mouvements dans le navigateur. Le logo fourni est utilisé comme identité visuelle de l’application.
 
 L’application utilise React, TypeScript, Vite et MediaPipe.
 
@@ -14,6 +14,8 @@ L’application utilise React, TypeScript, Vite et MediaPipe.
 - Guide technique.
 - Tableau de statistiques.
 - Coach sportif en direct.
+- Animation vidéo d’ouverture de 5 secondes avec accès automatique à l’application.
+- Interface responsive pour téléphone, tablette et ordinateur, avec modes jour et nuit mémorisés.
 - Animation vidéo d’ouverture de 5 secondes avec accès automatique à l’application.
 
 ## Comment l’application a été créée
@@ -37,6 +39,12 @@ La version actuelle n’a pas besoin de clé API pour l’analyse de posture et 
 ### Publication
 
 Vite compile l’application dans `dist/`. GitHub Pages publie uniquement le contenu compilé de la branche `gh-pages`. La configuration `base: '/smartgym-ai-2.0/'` permet aux fichiers JavaScript, CSS et MediaPipe de fonctionner sous l’URL du dépôt.
+
+### Identité visuelle et adaptation
+
+Le logo SmartGym AI fourni est disponible dans `public/smartgym-logo.png` et apparaît dans l’interface. La palette reprend le noir, le gris métallique et le doré du logo. Le bouton avec l’icône lune ou soleil permet de choisir le mode nuit ou le mode jour, et le choix est conservé dans le navigateur.
+
+La mise en page utilise des grilles fluides, des tailles adaptatives et des zones tactiles d’au moins 44 pixels. Elle s’adapte aux téléphones Android et iPhone, aux Pixel, aux tablettes et aux écrans de bureau. Le mode caméra peut aussi être agrandi en plein écran lorsque le navigateur le permet.
 
 ## Installation rapide
 

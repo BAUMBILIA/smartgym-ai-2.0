@@ -1,4 +1,11 @@
-import { Activity, BarChart3, BookOpen, Compass, Volume2, VolumeX } from 'lucide-react';
+import {
+  Activity,
+  BarChart3,
+  BookOpen,
+  Compass,
+  Moon,
+  Sun,
+} from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { ExerciseLibraryView } from './components/ExerciseLibraryView';
 import { LiveCoachView } from './components/LiveCoachView';
@@ -9,8 +16,10 @@ import { EXERCISES, INITIAL_BASELINE_SESSIONS } from './data/exercises';
 import type { ExerciseId, WorkoutSessionRecord } from './types/posture';
 
 type AppTab = 'coach' | 'exercises' | 'stats' | 'guide';
+type Theme = 'light' | 'dark';
 
 const STORAGE_KEY = 'formelab_sessions_v1';
+const THEME_STORAGE_KEY = 'smartgym-theme';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<AppTab>('coach');
@@ -18,6 +27,11 @@ export default function App() {
     useState<ExerciseId>('pushups');
   const [audioEnabled, setAudioEnabled] = useState<boolean>(true);
   const [showSplash, setShowSplash] = useState(true);
+  const [theme, setTheme] = useState<Theme>(() => {
+    const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved === 'light' || saved === 'dark') return saved;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  });
   const [sessions, setSessions] = useState<WorkoutSessionRecord[]>(() => {
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
@@ -40,6 +54,13 @@ export default function App() {
       // Storage quota safe ignore
     }
   }, [sessions]);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+  }, [theme]);
+
+  const toggleTheme = () => setTheme((current) => (current === 'light' ? 'dark' : 'light'));
 
   const handleSaveSession = (record: WorkoutSessionRecord) => {
     setSessions((prev) => [record, ...prev]);
@@ -73,16 +94,17 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 transition-colors">
       {/* Desktop 3-Zone Top Bar */}
       <header className="hidden md:block sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-8">
           <button
             type="button"
             onClick={() => setActiveTab('coach')}
-            className="font-display text-xl font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded"
+            className="flex items-center gap-3 font-display text-xl font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded"
           >
-            James
+            <img src={`${import.meta.env.BASE_URL}smartgym-logo.png`} alt="" className="h-10 w-16 rounded-lg bg-black object-contain" />
+            SmartGym AI
           </button>
 
           <nav className="flex items-center gap-6 text-sm font-medium text-slate-600">
@@ -95,7 +117,7 @@ export default function App() {
                   onClick={() => setActiveTab(item.id)}
                   className={`py-1.5 whitespace-nowrap shrink-0 transition-colors border-b-2 ${
                     active
-                      ? 'text-slate-900 border-blue-600 font-semibold'
+                      ? 'text-amber-600 border-amber-500 font-semibold'
                       : 'border-transparent hover:text-slate-900'
                   }`}
                 >
@@ -105,11 +127,19 @@ export default function App() {
             })}
           </nav>
 
-          <div className="shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === 'light' ? 'Activer le mode nuit' : 'Activer le mode jour'}
+              className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl border border-amber-500/40 text-amber-600 hover:bg-amber-50 transition-colors"
+            >
+              {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
+            </button>
             <button
               type="button"
               onClick={() => setActiveTab('coach')}
-              className="px-4 py-2 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-xl transition-colors whitespace-nowrap shrink-0"
+              className="px-4 py-2 text-xs font-semibold text-black bg-amber-400 hover:bg-amber-300 rounded-xl transition-colors whitespace-nowrap shrink-0"
             >
               Lancer une séance
             </button>
@@ -123,24 +153,21 @@ export default function App() {
           <button
             type="button"
             onClick={() => setActiveTab('coach')}
-            className="font-display text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0"
+            className="flex items-center gap-2 font-display text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0"
           >
-            James
+            <img src={`${import.meta.env.BASE_URL}smartgym-logo.png`} alt="" className="h-8 w-12 rounded-md bg-black object-contain" />
+            <span>SmartGym AI</span>
           </button>
           <span className="text-sm font-semibold text-slate-700 truncate">
             {navItems.find((n) => n.id === activeTab)?.label}
           </span>
           <button
             type="button"
-            onClick={() => setAudioEnabled((a) => !a)}
-            aria-label={audioEnabled ? 'Couper le coach vocal' : 'Activer le coach vocal'}
-            className="min-h-[44px] min-w-[44px] flex items-center justify-center text-slate-700 rounded-xl"
+            onClick={toggleTheme}
+            aria-label={theme === 'light' ? 'Activer le mode nuit' : 'Activer le mode jour'}
+            className="min-h-[44px] min-w-[44px] flex items-center justify-center text-amber-600 rounded-xl"
           >
-            {audioEnabled ? (
-              <Volume2 className="w-5 h-5 text-emerald-600" />
-            ) : (
-              <VolumeX className="w-5 h-5 text-slate-400" />
-            )}
+            {theme === 'light' ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
           </button>
         </div>
       </header>

@@ -27,12 +27,12 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
         muted
         playsInline
         onEnded={complete}
-        aria-label="Animation de démarrage de James"
+        aria-label="Animation de démarrage de SmartGym AI"
       />
       <div className="pointer-events-none absolute inset-0 bg-black/20" />
       <div className="relative z-10 flex h-full w-full flex-col items-center justify-end px-6 pb-10 text-center">
         <p className="mb-4 text-sm font-semibold uppercase tracking-[0.45em] text-white/85">
-          James
+          SmartGym AI
         </p>
         <button
           type="button"
