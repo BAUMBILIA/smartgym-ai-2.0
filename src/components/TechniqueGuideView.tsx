@@ -1,20 +1,31 @@
-import { ShieldCheck, Smartphone, Sun, Video } from 'lucide-react';
+import { HelpCircle, ShieldCheck, Smartphone, Sun, Video } from 'lucide-react';
 import type { ExerciseDefinition } from '../types/posture';
 
 interface TechniqueGuideViewProps {
   exercises: ExerciseDefinition[];
+  onReplayOnboarding: () => void;
 }
 
-export function TechniqueGuideView({ exercises }: TechniqueGuideViewProps) {
+export function TechniqueGuideView({ exercises, onReplayOnboarding }: TechniqueGuideViewProps) {
   return (
     <section className="space-y-6">
-      <div>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div>
         <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 text-balance">
           Installation & repères biomécaniques
         </h1>
         <p className="text-sm text-slate-600 mt-1 max-w-2xl">
           Optimisez la précision de détection de votre smartphone, tablette ou ordinateur portable en suivant ces règles simples de cadrage.
         </p>
+        </div>
+        <button
+          type="button"
+          onClick={onReplayOnboarding}
+          className="inline-flex min-h-[44px] items-center justify-center gap-2 self-start rounded-xl border border-amber-500/50 px-4 py-2 text-sm font-semibold text-amber-700 transition-colors hover:bg-amber-50 dark:text-amber-300 dark:hover:bg-neutral-800"
+        >
+          <HelpCircle className="h-4 w-4" />
+          Revoir le guide
+        </button>
       </div>
 
       {/* 4 Setup Tips Grid */}

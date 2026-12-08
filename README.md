@@ -16,6 +16,7 @@ L’application utilise React, TypeScript, Vite et MediaPipe.
 - Coach sportif en direct.
 - Animation vidéo d’ouverture de 5 secondes avec accès automatique à l’application.
 - Interface responsive pour téléphone, tablette et ordinateur, avec modes jour et nuit mémorisés.
+- Guide de première utilisation avec possibilité de le revoir depuis l’onglet Guide technique.
 - Animation vidéo d’ouverture de 5 secondes avec accès automatique à l’application.
 
 ## Comment l’application a été créée

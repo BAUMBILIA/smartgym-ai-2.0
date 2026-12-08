@@ -9,6 +9,7 @@ import {
 import { useEffect, useState } from 'react';
 import { ExerciseLibraryView } from './components/ExerciseLibraryView';
 import { LiveCoachView } from './components/LiveCoachView';
+import { OnboardingGuide } from './components/OnboardingGuide';
 import { SplashScreen } from './components/SplashScreen';
 import { StatsDashboardView } from './components/StatsDashboardView';
 import { TechniqueGuideView } from './components/TechniqueGuideView';
@@ -20,6 +21,7 @@ type Theme = 'light' | 'dark';
 
 const STORAGE_KEY = 'formelab_sessions_v1';
 const THEME_STORAGE_KEY = 'smartgym-theme';
+const ONBOARDING_STORAGE_KEY = 'smartgym-onboarding-complete';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<AppTab>('coach');
@@ -27,6 +29,9 @@ export default function App() {
     useState<ExerciseId>('pushups');
   const [audioEnabled, setAudioEnabled] = useState<boolean>(true);
   const [showSplash, setShowSplash] = useState(true);
+  const [showOnboarding, setShowOnboarding] = useState(
+    () => window.localStorage.getItem(ONBOARDING_STORAGE_KEY) !== 'true'
+  );
   const [theme, setTheme] = useState<Theme>(() => {
     const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
     if (saved === 'light' || saved === 'dark') return saved;
@@ -61,6 +66,11 @@ export default function App() {
   }, [theme]);
 
   const toggleTheme = () => setTheme((current) => (current === 'light' ? 'dark' : 'light'));
+
+  const completeOnboarding = () => {
+    window.localStorage.setItem(ONBOARDING_STORAGE_KEY, 'true');
+    setShowOnboarding(false);
+  };
 
   const handleSaveSession = (record: WorkoutSessionRecord) => {
     setSessions((prev) => [record, ...prev]);
@@ -201,7 +211,9 @@ export default function App() {
           />
         )}
 
-        {activeTab === 'guide' && <TechniqueGuideView exercises={EXERCISES} />}
+        {activeTab === 'guide' && (
+          <TechniqueGuideView exercises={EXERCISES} onReplayOnboarding={() => setShowOnboarding(true)} />
+        )}
       </main>
 
       {/* Mobile Fixed Bottom Tab Bar (64px, <= 15% total sticky height) */}
@@ -231,6 +243,7 @@ export default function App() {
           })}
         </div>
       </nav>
+      {showOnboarding && <OnboardingGuide onComplete={completeOnboarding} />}
     </div>
   );
 }
