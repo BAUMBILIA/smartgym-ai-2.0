@@ -123,12 +123,14 @@ La clé `GEMINI_API_KEY`, si elle est utilisée par une future fonctionnalité, 
 
 ## Équipe du projet
 
-Les membres actuellement associés au projet GitHub sont :
+Les membres de l’équipe scolaire SmartGym AI sont :
 
-- [BAUMBILIA](https://github.com/BAUMBILIA) — compte propriétaire du dépôt, affiché également comme `JoshB612` dans l’espace de travail GitHub.
-- [Onizuka5430](https://github.com/Onizuka5430) — collaborateur du projet Kanban SmartGym IA avec le rôle Admin.
+- [BAUMBILIA](https://github.com/BAUMBILIA) — gestion du dépôt et de la publication.
+- Christian — membre de l’équipe de projet.
+- Yahya Cissé — collaborateur GitHub associé au compte [Onizuka5430](https://github.com/Onizuka5430).
+- Sow Aliou — membre de l’équipe de projet.
 
-Cette liste représente l’équipe actuellement configurée dans GitHub. Elle devra être mise à jour lorsque de nouveaux collaborateurs rejoindront officiellement le projet.
+Cette liste présente l’équipe du projet. Les pseudos GitHub de Christian et de Sow Aliou pourront être ajoutés lorsque leurs comptes seront confirmés.
 
 ## Licence
 
