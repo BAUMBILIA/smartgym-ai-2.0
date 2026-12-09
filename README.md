@@ -1,5 +1,15 @@
 # SmartGym AI
 
+<p align="center">
+  <a href="https://baumbilia.github.io/smartgym-ai-2.0/">
+    <img src="public/smartgym-logo.png" alt="Logo SmartGym AI" width="360">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://baumbilia.github.io/smartgym-ai-2.0/"><strong>Ouvrir et tester l’application SmartGym AI →</strong></a>
+</p>
+
 SmartGym AI est une application web de suivi fitness avec analyse de posture et détection des mouvements dans le navigateur. Le logo fourni est utilisé comme identité visuelle de l’application.
 
 L’application utilise React, TypeScript, Vite et MediaPipe.
