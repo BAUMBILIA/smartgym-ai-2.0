@@ -93,6 +93,10 @@ Le build est généré dans `dist/`.
 - [Guide d’installation](docs/INSTALLATION.md)
 - [Guide de déploiement GitHub Pages](docs/DEPLOYMENT.md)
 
+## Kanban du projet
+
+Le suivi scientifique et technique du projet est disponible dans le [Kanban SmartGym IA](https://github.com/users/BAUMBILIA/projects/1). Il est public, lié par défaut au dépôt `BAUMBILIA/smartgym-ai-2.0`, et contient les tâches, leur statut et les étapes de travail. Les collaborateurs invités avec les droits d’écriture ou d’administration peuvent consulter et modifier les éléments selon leur rôle GitHub.
+
 ## Sécurité
 
 Ne publiez jamais `.env`, `.env.local`, une clé API, un jeton ou un mot de passe. Le fichier `.env.example` est un modèle sans valeur secrète.
