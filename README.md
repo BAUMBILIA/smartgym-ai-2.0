@@ -121,6 +121,15 @@ Ne publiez jamais `.env`, `.env.local`, une clé API, un jeton ou un mot de pass
 
 La clé `GEMINI_API_KEY`, si elle est utilisée par une future fonctionnalité, ne doit pas être injectée dans le JavaScript public du navigateur. Utilisez un backend ou une fonction serverless pour conserver cette clé côté serveur.
 
+## Équipe du projet
+
+Les membres actuellement associés au projet GitHub sont :
+
+- [BAUMBILIA](https://github.com/BAUMBILIA) — compte propriétaire du dépôt, affiché également comme `JoshB612` dans l’espace de travail GitHub.
+- [Onizuka5430](https://github.com/Onizuka5430) — collaborateur du projet Kanban SmartGym IA avec le rôle Admin.
+
+Cette liste représente l’équipe actuellement configurée dans GitHub. Elle devra être mise à jour lorsque de nouveaux collaborateurs rejoindront officiellement le projet.
+
 ## Licence
 
 Projet réalisé par l’équipe de collaborateurs de SmartGym AI dans le cadre d’un projet scolaire. BAUMBILIA assure actuellement la gestion du dépôt GitHub avec les collaborateurs autorisés.
