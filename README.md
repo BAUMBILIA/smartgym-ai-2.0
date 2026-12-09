@@ -47,6 +47,14 @@ Le logo SmartGym AI fourni est disponible dans `public/smartgym-logo.png` et app
 
 La mise en page utilise des grilles fluides, des tailles adaptatives et des zones tactiles d’au moins 44 pixels. Elle s’adapte aux téléphones Android et iPhone, aux Pixel, aux tablettes et aux écrans de bureau. Le mode caméra peut aussi être agrandi en plein écran lorsque le navigateur le permet.
 
+### Animation du logo
+
+L’animation officielle du logo est versionnée dans [`docs/assets/smartgym-logo-animation.mp4`](docs/assets/smartgym-logo-animation.mp4). Sur les interfaces GitHub qui autorisent la lecture vidéo intégrée, elle est configurée pour démarrer sans son et se répéter en boucle :
+
+<video src="docs/assets/smartgym-logo-animation.mp4" autoplay loop muted playsinline controls width="100%"></video>
+
+Si GitHub ou un autre lecteur Markdown bloque la lecture automatique, utilisez le [lien direct vers la vidéo](docs/assets/smartgym-logo-animation.mp4).
+
 ## Installation rapide
 
 ### macOS ou Linux
