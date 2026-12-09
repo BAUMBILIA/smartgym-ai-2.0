@@ -130,6 +130,8 @@ Les membres de l’équipe scolaire SmartGym AI sont :
 - Yahya Cissé — collaborateur GitHub associé au compte [Onizuka5430](https://github.com/Onizuka5430).
 - Sow Aliou — membre de l’équipe de projet.
 
+L’équipe est encadrée par **Mohamed Talawi**, enseignant responsable du suivi pédagogique du projet.
+
 Cette liste présente l’équipe du projet. Les pseudos GitHub de Christian et de Sow Aliou pourront être ajoutés lorsque leurs comptes seront confirmés.
 
 ## Licence
