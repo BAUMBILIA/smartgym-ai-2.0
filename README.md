@@ -123,4 +123,6 @@ La clé `GEMINI_API_KEY`, si elle est utilisée par une future fonctionnalité, 
 
 ## Licence
 
-Projet publié par BAUMBILIA. Aucune licence open source n’est déclarée pour le moment.
+Projet réalisé par l’équipe de collaborateurs de SmartGym AI dans le cadre d’un projet scolaire. BAUMBILIA assure actuellement la gestion du dépôt GitHub avec les collaborateurs autorisés.
+
+Aucune licence open source n’est déclarée pour le moment. Cela signifie que le code, les visuels et les ressources du projet ne peuvent pas être réutilisés, copiés ou redistribués comme un projet open source sans l’accord de l’équipe.
